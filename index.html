@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinVerse — AI-Powered Personal Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen">
+    <div class="loader-container">
+      <div class="aurora-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-logo"><i class="fas fa-wallet"></i></div>
+      </div>
+      <h2 class="loader-text">FinVerse</h2>
+      <p class="loader-sub">Initializing your financial universe...</p>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AURORA BACKGROUND ========== -->
+  <div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <div class="aurora-blob blob-4"></div>
+    <div class="floating-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="orb orb-5"></div>
+    </div>
+  </div>
+
+  <!-- ========== TOP NAVIGATION ========== -->
+  <header class="top-nav" id="topNav">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-brand">
+        <i class="fas fa-wallet"></i>
+        <span>Fin<span class="brand-accent">Verse</span></span>
+      </div>
+    </div>
+    <div class="nav-center">
+      <div class="nav-search" id="navSearch">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search transactions, categories..." id="globalSearch">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="currency-selector" id="currencySelector">
+        <select id="currencySelect">
+          <option value="₹">₹ INR</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+          <option value="¥">¥ JPY</option>
+        </select>
+      </div>
+      <button class="nav-btn theme-toggle-btn" id="themeToggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="nav-btn notification-btn" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </button>
+      <div class="nav-profile" id="navProfile">
+        <div class="nav-avatar" id="navAvatar"><i class="fas fa-user"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-wallet"></i>
+        <span>FinVerse</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard"><i
+          class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="#" class="nav-item" data-section="income"><i class="fas fa-arrow-trend-up"></i><span>Income</span></a>
+      <a href="#" class="nav-item" data-section="expenses"><i
+          class="fas fa-arrow-trend-down"></i><span>Expenses</span></a>
+      <a href="#" class="nav-item" data-section="wallet"><i class="fas fa-wallet"></i><span>Wallet</span></a>
+      <a href="#" class="nav-item" data-section="budget"><i class="fas fa-chart-pie"></i><span>Budget Planner</span></a>
+      <a href="#" class="nav-item" data-section="goals"><i class="fas fa-bullseye"></i><span>Goals</span></a>
+      <a href="#" class="nav-item" data-section="calendar"><i class="fas fa-calendar-alt"></i><span>Calendar</span></a>
+      <a href="#" class="nav-item" data-section="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <a href="#" class="nav-item" data-section="reports"><i class="fas fa-file-alt"></i><span>Reports</span></a>
+      <div class="sidebar-divider"></div>
+      <a href="#" class="nav-item" data-section="profile"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+      <a href="#" class="nav-item" data-section="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      <a href="#" class="nav-item" data-section="about"><i class="fas fa-info-circle"></i><span>About</span></a>
+      <a href="#" class="nav-item" data-section="contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-card">
+        <i class="fas fa-crown"></i>
+        <p>Upgrade to Pro</p>
+        <small>Unlock AI insights</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="section active" id="sec-dashboard">
+      <div class="section-header">
+        <h1 class="section-title">Dashboard</h1>
+        <p class="section-sub">Welcome back! Here's your financial overview.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="stat-card glass-card" data-aos="fade-up">
+          <div class="stat-icon blue"><i class="fas fa-wallet"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Balance</span>
+            <span class="stat-value counter" data-target="balance">₹0</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> <span>+12.5%</span></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon green"><i class="fas fa-arrow-trend-up"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Income</span>
+            <span class="stat-value counter" data-target="income">₹0</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> <span>+8.3%</span></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon red"><i class="fas fa-arrow-trend-down"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Expenses</span>
+            <span class="stat-value counter" data-target="expenses">₹0</span>
+          </div>
+          <div class="stat-trend down"><i class="fas fa-arrow-down"></i> <span>-3.2%</span></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon purple"><i class="fas fa-piggy-bank"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Savings</span>
+            <span class="stat-value counter" data-target="savings">₹0</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> <span>+15.7%</span></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon gold"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Monthly Budget</span>
+            <span class="stat-value counter" data-target="budget">₹0</span>
+          </div>
+          <div class="progress-ring-mini" id="budgetRing"><svg viewBox="0 0 36 36">
+              <path class="ring-bg" d="M18 2 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32" />
+              <path class="ring-fill" id="budgetRingPath" stroke-dasharray="0, 100"
+                d="M18 2 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32" />
+            </svg></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon cyan"><i class="fas fa-coins"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Daily Average</span>
+            <span class="stat-value counter" data-target="daily">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon pink"><i class="fas fa-calendar-week"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Weekly Spending</span>
+            <span class="stat-value counter" data-target="weekly">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon orange"><i class="fas fa-calendar"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Monthly Spending</span>
+            <span class="stat-value counter" data-target="monthly">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon teal"><i class="fas fa-heart"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Health Score</span>
+            <span class="stat-value" id="healthScore">0/100</span>
+          </div>
+          <div class="progress-ring-mini" id="healthRing"><svg viewBox="0 0 36 36">
+              <path class="ring-bg" d="M18 2 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32" />
+              <path class="ring-fill health" id="healthRingPath" stroke-dasharray="0, 100"
+                d="M18 2 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32" />
+            </svg></div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon emerald"><i class="fas fa-percentage"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Savings Rate</span>
+            <span class="stat-value" id="savingsRate">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Insight Card -->
+      <div class="ai-insight-card glass-card" id="aiInsightCard">
+        <div class="ai-header">
+          <div class="ai-icon"><i class="fas fa-robot"></i></div>
+          <div>
+            <h3>AI Finance Insight</h3>
+            <p>Powered by FinVerse AI Engine</p>
+          </div>
+        </div>
+        <div class="ai-content" id="aiInsightContent">
+          <div class="ai-suggestion"><i class="fas fa-lightbulb"></i><span>Add some transactions to get personalized AI
+              insights!</span></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions glass-card">
+        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+        <div class="qa-grid">
+          <button class="qa-btn" onclick="openModal('income')"><i class="fas fa-plus-circle"></i><span>Add
+              Income</span></button>
+          <button class="qa-btn" onclick="openModal('expense')"><i class="fas fa-minus-circle"></i><span>Add
+              Expense</span></button>
+          <button class="qa-btn" onclick="openModal('wallet')"><i class="fas fa-wallet"></i><span>New
+              Wallet</span></button>
+          <button class="qa-btn" onclick="openModal('goal')"><i class="fas fa-bullseye"></i><span>New
+              Goal</span></button>
+          <button class="qa-btn" onclick="switchSection('budget')"><i class="fas fa-chart-pie"></i><span>Set
+              Budget</span></button>
+          <button class="qa-btn" onclick="switchSection('reports')"><i
+              class="fas fa-download"></i><span>Export</span></button>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="recent-transactions glass-card">
+        <div class="card-header">
+          <h3><i class="fas fa-exchange-alt"></i> Recent Transactions</h3>
+          <button class="btn-link" onclick="switchSection('expenses')">View All</button>
+        </div>
+        <div class="transactions-list" id="recentTransactions">
+          <div class="empty-state">
+            <i class="fas fa-receipt"></i>
+            <p>No transactions yet</p>
+            <small>Start by adding income or expenses</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INCOME ===== -->
+    <section class="section" id="sec-income">
+      <div class="section-header">
+        <h1 class="section-title">Income</h1>
+        <button class="btn-primary ripple" onclick="openModal('income')"><i class="fas fa-plus"></i> Add Income</button>
+      </div>
+      <div class="filters-bar glass-card">
+        <div class="filter-group">
+          <input type="text" placeholder="Search income..." class="filter-input" id="incomeSearch"
+            oninput="renderIncome()">
+          <select class="filter-select" id="incomeSourceFilter" onchange="renderIncome()">
+            <option value="">All Sources</option>
+            <option value="Salary">Salary</option>
+            <option value="Business">Business</option>
+            <option value="Freelancing">Freelancing</option>
+            <option value="Bonus">Bonus</option>
+            <option value="Cashback">Cashback</option>
+            <option value="Investment">Investment</option>
+            <option value="Gift">Gift</option>
+          </select>
+          <input type="month" class="filter-input" id="incomeMonthFilter" onchange="renderIncome()">
+        </div>
+      </div>
+      <div class="summary-cards">
+        <div class="summary-card glass-card"><span class="sc-label">Total Income</span><span class="sc-value"
+            id="totalIncomeDisplay">₹0</span></div>
+        <div class="summary-card glass-card"><span class="sc-label">This Month</span><span class="sc-value"
+            id="monthIncomeDisplay">₹0</span></div>
+        <div class="summary-card glass-card"><span class="sc-label">Top Source</span><span class="sc-value"
+            id="topSourceDisplay">-</span></div>
+      </div>
+      <div class="transactions-table glass-card">
+        <div class="table-header">
+          <h3><i class="fas fa-arrow-trend-up"></i> Income Records</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Source</th>
+                <th>Note</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Wallet</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="incomeTableBody">
+              <tr>
+                <td colspan="7" class="empty-cell"><i class="fas fa-inbox"></i>
+                  <p>No income records</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPENSES ===== -->
+    <section class="section" id="sec-expenses">
+      <div class="section-header">
+        <h1 class="section-title">Expenses</h1>
+        <button class="btn-primary ripple" onclick="openModal('expense')"><i class="fas fa-plus"></i> Add
+          Expense</button>
+      </div>
+      <div class="filters-bar glass-card">
+        <div class="filter-group">
+          <input type="text" placeholder="Search expenses..." class="filter-input" id="expenseSearch"
+            oninput="renderExpenses()">
+          <select class="filter-select" id="expenseCatFilter" onchange="renderExpenses()">
+            <option value="">All Categories</option>
+            <option value="Food">🍔 Food</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Travel">✈️ Travel</option>
+            <option value="Fuel">⛽ Fuel</option>
+            <option value="Bills">📄 Bills</option>
+            <option value="Medical">🏥 Medical</option>
+            <option value="Education">📚 Education</option>
+            <option value="Entertainment">🎮 Entertainment</option>
+            <option value="Investment">📈 Investment</option>
+            <option value="Subscription">📱 Subscription</option>
+            <option value="Business">💼 Business</option>
+            <option value="Others">📦 Others</option>
+          </select>
+          <select class="filter-select" id="expenseSort" onchange="renderExpenses()">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="amount-desc">Highest Amount</option>
+            <option value="amount-asc">Lowest Amount</option>
+          </select>
+          <input type="date" class="filter-input" id="expenseDateFrom" onchange="renderExpenses()">
+          <input type="date" class="filter-input" id="expenseDateTo" onchange="renderExpenses()">
+        </div>
+      </div>
+      <div class="summary-cards">
+        <div class="summary-card glass-card"><span class="sc-label">Total Expenses</span><span class="sc-value"
+            id="totalExpenseDisplay">₹0</span></div>
+        <div class="summary-card glass-card"><span class="sc-label">This Month</span><span class="sc-value"
+            id="monthExpenseDisplay">₹0</span></div>
+        <div class="summary-card glass-card"><span class="sc-label">Top Category</span><span class="sc-value"
+            id="topCatDisplay">-</span></div>
+      </div>
+      <div class="transactions-table glass-card">
+        <div class="table-header">
+          <h3><i class="fas fa-arrow-trend-down"></i> Expense Records</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Category</th>
+                <th>Note</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Payment</th>
+                <th>Fav</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody">
+              <tr>
+                <td colspan="8" class="empty-cell"><i class="fas fa-inbox"></i>
+                  <p>No expenses recorded</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WALLET ===== -->
+    <section class="section" id="sec-wallet">
+      <div class="section-header">
+        <h1 class="section-title">Wallets</h1>
+        <button class="btn-primary ripple" onclick="openModal('wallet')"><i class="fas fa-plus"></i> New Wallet</button>
+      </div>
+      <div class="wallet-grid" id="walletGrid">
+        <div class="empty-state"><i class="fas fa-wallet"></i>
+          <p>No wallets created</p><small>Create your first wallet to get started</small>
+        </div>
+      </div>
+      <div class="transfer-section glass-card" id="transferSection" style="display:none;">
+        <h3><i class="fas fa-exchange-alt"></i> Transfer Between Wallets</h3>
+        <div class="transfer-form">
+          <select id="fromWallet" class="filter-select">
+            <option value="">From Wallet</option>
+          </select>
+          <select id="toWallet" class="filter-select">
+            <option value="">To Wallet</option>
+          </select>
+          <input type="number" id="transferAmount" placeholder="Amount" class="filter-input">
+          <button class="btn-primary ripple" onclick="transferWallet()"><i class="fas fa-paper-plane"></i>
+            Transfer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUDGET ===== -->
+    <section class="section" id="sec-budget">
+      <div class="section-header">
+        <h1 class="section-title">Budget Planner</h1>
+        <button class="btn-primary ripple" onclick="openModal('budget')"><i class="fas fa-plus"></i> Set Budget</button>
+      </div>
+      <div class="budget-overview glass-card">
+        <div class="budget-header-info">
+          <h3>Monthly Budget Overview</h3>
+          <p id="budgetMonthLabel"></p>
+        </div>
+        <div class="budget-summary-row">
+          <div class="budget-stat"><span class="bs-label">Total Budget</span><span class="bs-value"
+              id="totalBudgetVal">₹0</span></div>
+          <div class="budget-stat"><span class="bs-label">Spent</span><span class="bs-value spent"
+              id="totalBudgetSpent">₹0</span></div>
+          <div class="budget-stat"><span class="bs-label">Remaining</span><span class="bs-value remaining"
+              id="totalBudgetRemain">₹0</span></div>
+        </div>
+        <div class="budget-progress-bar">
+          <div class="bpb-fill" id="budgetOverallBar"></div>
+        </div>
+      </div>
+      <div class="category-budgets" id="categoryBudgets"></div>
+    </section>
+
+    <!-- ===== GOALS ===== -->
+    <section class="section" id="sec-goals">
+      <div class="section-header">
+        <h1 class="section-title">Financial Goals</h1>
+        <button class="btn-primary ripple" onclick="openModal('goal')"><i class="fas fa-plus"></i> New Goal</button>
+      </div>
+      <div class="goals-grid" id="goalsGrid">
+        <div class="empty-state"><i class="fas fa-bullseye"></i>
+          <p>No goals set</p><small>Create a savings goal to track progress</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR ===== -->
+    <section class="section" id="sec-calendar">
+      <div class="section-header">
+        <h1 class="section-title">Calendar</h1>
+      </div>
+      <div class="calendar-container glass-card">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+          <h3 id="calMonthYear"></h3>
+          <button class="cal-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day-name">Sun</div>
+          <div class="cal-day-name">Mon</div>
+          <div class="cal-day-name">Tue</div>
+          <div class="cal-day-name">Wed</div>
+          <div class="cal-day-name">Thu</div>
+          <div class="cal-day-name">Fri</div>
+          <div class="cal-day-name">Sat</div>
+        </div>
+        <div class="cal-grid cal-days" id="calDays"></div>
+      </div>
+      <div class="cal-day-detail glass-card" id="calDayDetail" style="display:none;">
+        <h3 id="calDetailTitle">Expenses on</h3>
+        <div id="calDetailList"></div>
+      </div>
+    </section>
+
+    <!-- ===== ANALYTICS ===== -->
+    <section class="section" id="sec-analytics">
+      <div class="section-header">
+        <h1 class="section-title">Analytics</h1>
+      </div>
+      <div class="charts-grid charts-grid-3">
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-bar"></i> Income vs Expense</h3>
+          <div class="chart-wrap"><canvas id="chartIncomeVsExpense"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-pie"></i> Pie Chart — Income Sources</h3>
+          <div class="chart-wrap"><canvas id="chartPie"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-pie"></i> Doughnut — Expense Categories</h3>
+          <div class="chart-wrap"><canvas id="chartDoughnut"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-bar"></i> Bar Chart — Category Spending</h3>
+          <div class="chart-wrap"><canvas id="chartBar"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-line"></i> Line Chart — Monthly Trends</h3>
+          <div class="chart-wrap"><canvas id="chartLine"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-area"></i> Area Chart — Savings Growth</h3>
+          <div class="chart-wrap"><canvas id="chartArea"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-line"></i> Monthly Trend — Cumulative</h3>
+          <div class="chart-wrap"><canvas id="chartCumulative"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-bar"></i> Category Distribution</h3>
+          <div class="chart-wrap"><canvas id="chartCategoryDist"></canvas></div>
+        </div>
+        <div class="chart-card glass-card">
+          <h3><i class="fas fa-chart-area"></i> Savings Growth — Stacked</h3>
+          <div class="chart-wrap"><canvas id="chartSavingsStacked"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REPORTS ===== -->
+    <section class="section" id="sec-reports">
+      <div class="section-header">
+        <h1 class="section-title">Reports</h1>
+      </div>
+      <div class="report-controls glass-card">
+        <h3><i class="fas fa-file-alt"></i> Generate Report</h3>
+        <div class="report-form">
+          <select id="reportType" class="filter-select">
+            <option value="daily">Daily Report</option>
+            <option value="weekly">Weekly Report</option>
+            <option value="monthly" selected>Monthly Report</option>
+            <option value="yearly">Yearly Report</option>
+          </select>
+          <input type="date" id="reportDate" class="filter-input">
+          <button class="btn-primary ripple" onclick="generateReport()"><i class="fas fa-cogs"></i> Generate</button>
+        </div>
+      </div>
+      <div class="report-output glass-card" id="reportOutput" style="display:none;">
+        <div class="report-header">
+          <h3 id="reportTitle">Monthly Report</h3>
+          <div class="report-actions">
+            <button class="btn-sm ripple" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="btn-sm ripple" onclick="exportCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+            <button class="btn-sm ripple" onclick="exportJSON()"><i class="fas fa-file-code"></i> JSON</button>
+          </div>
+        </div>
+        <div id="reportContent"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="section" id="sec-profile">
+      <div class="section-header">
+        <h1 class="section-title">Profile</h1>
+      </div>
+      <div class="profile-container glass-card">
+        <div class="profile-avatar-section">
+          <div class="profile-avatar" id="profileAvatar"><i class="fas fa-user"></i></div>
+          <div class="avatar-actions">
+            <label class="btn-sm ripple"><i class="fas fa-camera"></i> Upload Photo<input type="file" id="avatarUpload"
+                accept="image/*" style="display:none" onchange="uploadAvatar(event)"></label>
+            <button class="btn-sm ripple" onclick="generateAvatar()"><i class="fas fa-magic"></i> Generate
+              Avatar</button>
+          </div>
+        </div>
+        <div class="profile-form">
+          <div class="form-group"><label>Full Name</label><input type="text" id="profileName" class="form-input"
+              placeholder="Your Name"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="profileEmail" class="form-input"
+              placeholder="your@email.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="profilePhone" class="form-input"
+              placeholder="+91 XXXXX XXXXX"></div>
+          <div class="form-group"><label>Currency</label>
+            <select id="profileCurrency" class="form-input">
+              <option value="₹">₹ INR - Indian Rupee</option>
+              <option value="$">$ USD - US Dollar</option>
+              <option value="€">€ EUR - Euro</option>
+              <option value="£">£ GBP - British Pound</option>
+              <option value="¥">¥ JPY - Japanese Yen</option>
+            </select>
+          </div>
+          <button class="btn-primary ripple" onclick="saveProfile()"><i class="fas fa-save"></i> Save Profile</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section class="section" id="sec-settings">
+      <div class="section-header">
+        <h1 class="section-title">Settings</h1>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-card glass-card">
+          <h3><i class="fas fa-palette"></i> Appearance</h3>
+          <div class="setting-item"><span>Dark Mode</span><label class="switch"><input type="checkbox"
+                id="settingDarkMode" checked onchange="toggleThemeFromSettings()"><span class="slider"></span></label>
+          </div>
+          <div class="setting-item"><span>Theme Color</span>
+            <div class="theme-colors">
+              <button class="theme-dot active" style="background:#00C2FF" data-theme-color="blue"
+                onclick="setAccentColor('blue',this)"></button>
+              <button class="theme-dot" style="background:#7C3AED" data-theme-color="purple"
+                onclick="setAccentColor('purple',this)"></button>
+              <button class="theme-dot" style="background:#14F195" data-theme-color="green"
+                onclick="setAccentColor('green',this)"></button>
+              <button class="theme-dot" style="background:#FFD166" data-theme-color="gold"
+                onclick="setAccentColor('gold',this)"></button>
+              <button class="theme-dot" style="background:#FF6B6B" data-theme-color="red"
+                onclick="setAccentColor('red',this)"></button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-card glass-card">
+          <h3><i class="fas fa-database"></i> Data Management</h3>
+          <div class="setting-actions">
+            <button class="btn-sm ripple" onclick="backupData()"><i class="fas fa-download"></i> Backup Data
+              (JSON)</button>
+            <button class="btn-sm ripple" onclick="document.getElementById('restoreInput').click()"><i
+                class="fas fa-upload"></i> Restore Data</button>
+            <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreData(event)">
+            <button class="btn-sm ripple danger" onclick="clearAllData()"><i class="fas fa-trash"></i> Clear All
+              Data</button>
+          </div>
+        </div>
+        <div class="settings-card glass-card">
+          <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+          <div class="shortcuts-list">
+            <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>N</kbd><span>New Transaction</span></div>
+            <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>D</kbd><span>Dashboard</span></div>
+            <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>E</kbd><span>Expenses</span></div>
+            <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>I</kbd><span>Income</span></div>
+            <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>K</kbd><span>Search</span></div>
+            <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modal</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="sec-about">
+      <div class="section-header">
+        <h1 class="section-title">About FinVerse</h1>
+      </div>
+      <div class="about-container glass-card">
+        <div class="about-logo"><i class="fas fa-wallet"></i>
+          <h2>FinVerse</h2><span class="version">v2.0 — BCA Final Year Project</span>
+        </div>
+        <p>FinVerse is an AI-powered personal finance & expense tracker designed with a futuristic "Cosmic Aurora
+          Finance" theme. Built entirely with HTML, CSS, and Vanilla JavaScript — no frameworks, no backend. All data is
+          stored locally using your browser's Local Storage.</p>
+        <div class="about-features">
+          <div class="about-feat"><i class="fas fa-shield-alt"></i>
+            <h4>100% Private</h4>
+            <p>Your data never leaves your device</p>
+          </div>
+          <div class="about-feat"><i class="fas fa-robot"></i>
+            <h4>AI Insights</h4>
+            <p>Smart financial analysis engine</p>
+          </div>
+          <div class="about-feat"><i class="fas fa-bolt"></i>
+            <h4>Lightning Fast</h4>
+            <p>Optimized for performance</p>
+          </div>
+          <div class="about-feat"><i class="fas fa-mobile-alt"></i>
+            <h4>Fully Responsive</h4>
+            <p>Works on all devices</p>
+          </div>
+        </div>
+        <p class="about-credit">Developed with <i class="fas fa-heart" style="color:#FF6B6B"></i> for BCA Final Year
+          Project</p>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="sec-contact">
+      <div class="section-header">
+        <h1 class="section-title">Contact Us</h1>
+      </div>
+      <div class="contact-container glass-card">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>Have questions or feedback? We'd love to hear from you.</p>
+          <div class="contact-item"><i class="fas fa-envelope"></i><span>support@finverse.app</span></div>
+          <div class="contact-item"><i class="fas fa-globe"></i><span>www.finverse.app</span></div>
+          <div class="contact-item"><i class="fab fa-github"></i><span>github.com/finverse</span></div>
+        </div>
+        <form class="contact-form" onsubmit="submitContact(event)">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" placeholder="Your Name"
+              required></div>
+          <div class="form-group"><label>Email</label><input type="email" class="form-input"
+              placeholder="your@email.com" required></div>
+          <div class="form-group"><label>Subject</label><input type="text" class="form-input" placeholder="Subject"
+              required></div>
+          <div class="form-group"><label>Message</label><textarea class="form-input" rows="4"
+              placeholder="Your message..." required></textarea></div>
+          <button type="submit" class="btn-primary ripple"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODAL SYSTEM ========== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modalBox" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATIONS ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========== FLOATING ACTION BUTTON ========== -->
+  <button class="fab" id="fab" onclick="openModal('expense')" title="Quick Add">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="script.js"></script>
+</body>
+
+</html>
